@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Green Climate News - Tin tức Khí hậu</title>
+    <style>
+        :root{
+            --green: #2b8a3e;
+            --green-dark: #1d5e2a;
+            --white: #ffffff;
+            --muted: #6b6b6b;
+            --card-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+        *{box-sizing:border-box}
+        body{font-family:Inter, Arial, sans-serif;margin:0;background:#f4f7f5;color:#222}
+        header{background:linear-gradient(90deg,var(--green-dark),var(--green));color:var(--white);padding:18px 24px;position:relative}
+        .brand{display:flex;align-items:center;gap:14px}
+        .brand h1{margin:0;font-size:20px;letter-spacing:0.3px}
+        .brand p{margin:0;font-size:12px;opacity:0.95}
+        nav.topnav{display:flex;gap:18px;padding:12px 24px;background:var(--green);color:var(--white);font-weight:600}
+        nav.topnav a{color:var(--white);text-decoration:none}
+        .container{width:92%;max-width:1200px;margin:20px auto}
+        .hero{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+        .main-article{background:var(--white);border-radius:10px;padding:18px;box-shadow:var(--card-shadow)}
+        .main-article img{width:100%;height:320px;object-fit:cover;border-radius:8px;margin-bottom:12px}
+        .main-article h2{color:var(--green-dark);margin:0 0 8px}
+        .main-meta{color:var(--muted);font-size:13px;margin-bottom:12px}
+        .side-stories{display:flex;flex-direction:column;gap:12px}
+        .story-card{background:var(--white);padding:12px;border-radius:8px;box-shadow:var(--card-shadow);display:flex;gap:12px}
+        .story-card img{width:110px;height:70px;object-fit:cover;border-radius:6px}
+        .sections{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:18px}
+        .card{background:var(--white);padding:16px;border-radius:10px;box-shadow:var(--card-shadow)}
+        .three-columns{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+        footer{background:var(--green-dark);color:var(--white);padding:18px;text-align:center;margin-top:28px}
+        /* Map and glossary styles */
+        .map-frame{width:100%;height:320px;border-radius:8px;border:0}
+        ul.glossary{padding-left:18px}
+        /* Language toggle */
+        #langToggle{position:fixed;top:20px;right:20px;width:50px;height:50px;background:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.15);z-index:999}
+        /* Responsive */
+        @media(max-width:900px){
+            .hero{grid-template-columns:1fr}
+            .sections{grid-template-columns:1fr}
+            .three-columns{grid-template-columns:1fr}
+            .brand h1{font-size:18px}
+        }
+        /* Language visibility */
+        .lang-block{display:none}
+    </style>
+    <script>
+        let currentLang = 'vn';
+        function switchLanguage(lang){
+            const blocks = document.querySelectorAll('.lang-block');
+            blocks.forEach(b=>{b.style.display='none'});
+            document.querySelectorAll('.lang-'+lang).forEach(b=>{b.style.display='block'});
+            currentLang = lang;
+            document.getElementById('langToggle').innerText = lang==='vn' ? 'E' : 'V';
+        }
+        function toggleLang(){
+            switchLanguage(currentLang==='vn' ? 'en' : 'vn');
+        }
+        window.addEventListener('DOMContentLoaded',()=>{switchLanguage('vn')});
+    </script>
+</head>
+<body>
+    <header>
+        <div class="brand container">
+            <div style="width:50px;height:50px;border-radius:8px;background:var(--white);display:flex;align-items:center;justify-content:center;color:var(--green-dark);font-weight:700">GC</div>
+            <div>
+                <h1>Green Climate News</h1>
+                <p>Tin tức & Phân tích về Biến đổi Khí hậu | Climate Reporting</p>
+            </div>
+        </div>
+        <nav class="topnav container">
+            <a href="#home">Trang chủ</a>
+            <a href="#world">Thế giới</a>
+            <a href="#science">Khoa học</a>
+            <a href="#policy">Chính sách</a>
+            <a href="#features">Điểm nóng</a>
+        </nav>
+    </header>
+
+    <div id="langToggle" onclick="toggleLang()">E</div>
+
+    <main class="container">
+        <!-- Hero area inspired by big news sites layout -->
+        <section class="hero">
+            <article class="main-article card">
+                <img src="https://via.placeholder.com/1200x600?text=Main+Climate+Story" alt="main story">
+                <div class="lang-block lang-vn">
+                    <div class="main-meta">Thời gian • Thế giới</div>
+                    <h2>Tăng nhiệt độ toàn cầu đạt mức báo động: Hệ sinh thái bị đe dọa</h2>
+                    <p>Những nhà khoa học cảnh báo rằng việc không giảm phát thải sẽ khiến các hệ sinh thái quan trọng có nguy cơ suy giảm nghiêm trọng trong thập kỷ tới.</p>
+                    <p style="color:var(--muted);font-size:13px">Bài phân tích — 5 phút đọc</p>
+                </div>
+                <div class="lang-block lang-en">
+                    <div class="main-meta">Time • World</div>
+                    <h2>Global temperatures reach alarming levels: Ecosystems at risk</h2>
+                    <p>Scientists warn that failure to cut emissions could cause critical ecosystems to degrade severely over the next decade.</p>
+                    <p style="color:var(--muted);font-size:13px">Analysis — 5 min read</p>
+                </div>
+            </article>
+
+            <aside class="side-stories">
+                <div class="story-card">
+                    <img src="https://via.placeholder.com/240x140?text=Story+1" alt="s1">
+                    <div>
+                        <div class="lang-block lang-vn"><strong>Hạn hán nghiêm trọng ở khu vực Đồng bằng</strong><div style="color:var(--muted);font-size:13px">Bản tin • 2 giờ trước</div></div>
+                        <div class="lang-block lang-en"><strong>Severe drought hits the delta region</strong><div style="color:var(--muted);font-size:13px">News • 2h ago</div></div>
+                    </div>
+                </div>
+                <div class="story-card">
+                    <img src="https://via.placeholder.com/240x140?text=Story+2" alt="s2">
+                    <div>
+                        <div class="lang-block lang-vn"><strong>Thủ tướng họp khẩn về biến đổi khí hậu</strong><div style="color:var(--muted);font-size:13px">Chính sách • Hôm nay</div></div>
+                        <div class="lang-block lang-en"><strong>Prime minister holds emergency climate talks</strong><div style="color:var(--muted);font-size:13px">Policy • Today</div></div>
+                    </div>
+                </div>
+                <div class="story-card">
+                    <img src="https://via.placeholder.com/240x140?text=Story+3" alt="s3">
+                    <div>
+                        <div class="lang-block lang-vn"><strong>Công nghệ xanh: Hi vọng mới</strong><div style="color:var(--muted);font-size:13px">Khoa học • 1 ngày</div></div>
+                        <div class="lang-block lang-en"><strong>Green tech: New hope</strong><div style="color:var(--muted);font-size:13px">Science • 1 day</div></div>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <!-- Sections: Map, Glossary, Latest Reports -->
+        <section class="sections">
+            <div>
+                <div class="card">
+                    <h3 style="color:var(--green-dark);margin-top:0">Bản đồ & Thời tiết (Tương tác)</h3>
+                    <p class="lang-block lang-vn">Phóng to/thu nhỏ để xem thời tiết hiện tại theo vùng. Nhấp để mở chi tiết.</p>
+                    <p class="lang-block lang-en">Zoom to view current weather by region. Click for details.</p>
+                    <iframe class="map-frame" src="https://embed.windy.com/embed2.html?lat=20.0&lon=106.0&detailLat=20.0&detailLon=106.0&width=100%&height=100%&zoom=2" title="world-map-weather"></iframe>
+                </div>
+
+                <div class="three-columns">
+                    <div class="card">
+                        <h4 style="margin-top:0;color:var(--green-dark)">Khái niệm cơ bản (Glossary)</h4>
+                        <ul class="glossary lang-block lang-vn">
+                            <li><b>Biến đổi khí hậu:</b> Thay đổi lâu dài về nhiệt độ và mô hình thời tiết.</li>
+                            <li><b>Hiệu ứng nhà kính:</b> Quá trình giữ nhiệt trong khí quyển do một số khí nhất định.</li>
+                            <li><b>CO₂:</b> Carbon dioxide, khí nhà kính chủ yếu.</li>
+                            <li><b>Mực nước biển:</b> Sự tăng lên do băng tan và giãn nở nhiệt của nước.</li>
+                        </ul>
+                        <ul class="glossary lang-block lang-en" style="display:none">
+                            <li><b>Climate change:</b> Long-term shifts in temperature and weather patterns.</li>
+                            <li><b>Greenhouse effect:</b> The trapping of heat in the atmosphere by certain gases.</li>
+                            <li><b>CO₂:</b> Carbon dioxide, a primary greenhouse gas.</li>
+                            <li><b>Sea level:</b> Rise caused by melting ice and thermal expansion.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4 style="margin-top:0;color:var(--green-dark)">Báo cáo mới</h4>
+                        <div class="lang-block lang-vn">
+                            <article style="margin-bottom:10px">
+                                <strong>Tổng hợp: Báo cáo khí hậu thế giới 2025</strong>
+                                <p style="color:var(--muted);font-size:13px">Tóm tắt những kết luận quan trọng từ báo cáo toàn cầu.</p>
+                            </article>
+                            <article>
+                                <strong>Phân tích: Tác động của nông nghiệp tới phát thải CO₂</strong>
+                                <p style="color:var(--muted);font-size:13px">Cơ hội giảm phát thải trong chuỗi cung ứng lương thực.</p>
+                            </article>
+                        </div>
+                        <div class="lang-block lang-en">
+                            <article style="margin-bottom:10px">
+                                <strong>Summary: Global Climate Report 2025</strong>
+                                <p style="color:var(--muted);font-size:13px">Key takeaways from the global assessment.</p>
+                            </article>
+                            <article>
+                                <strong>Analysis: Agriculture's role in CO₂ emissions</strong>
+                                <p style="color:var(--muted);font-size:13px">Opportunities to cut emissions in food supply chains.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4 style="margin-top:0;color:var(--green-dark)">Tài nguyên & Liên kết</h4>
+                        <ul style="padding-left:18px">
+                            <li><a href="#" style="color:var(--green-dark)">Báo cáo IPCC</a></li>
+                            <li><a href="#" style="color:var(--green-dark)">Dữ liệu khí hậu toàn cầu</a></li>
+                            <li><a href="#" style="color:var(--green-dark)">Hướng dẫn giảm phát thải</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right column: Trending, Newsletter, Quick links -->
+            <aside>
+                <div class="card">
+                    <h4 style="margin-top:0;color:var(--green-dark)">Xu hướng</h4>
+                    <ol style="padding-left:18px;margin:0">
+                        <li class="lang-block lang-vn">Tăng nhiệt độ biển</li>
+                        <li class="lang-block lang-vn">Chính sách năng lượng sạch</li>
+                        <li class="lang-block lang-vn">Cải tiến công nghệ hấp thụ CO₂</li>
+                        <li class="lang-block lang-en">Ocean warming</li>
+                        <li class="lang-block lang-en">Clean energy policy</li>
+                        <li class="lang-block lang-en">CO₂ capture tech</li>
+                    </ol>
+                </div>
+
+                <div class="card" style="margin-top:12px">
+                    <h4 style="margin-top:0;color:var(--green-dark)">Đăng ký nhận tin</h4>
+                    <p class="lang-block lang-vn">Nhận bản tin hàng tuần về biến đổi khí hậu.</p>
+                    <p class="lang-block lang-en">Subscribe to our weekly climate newsletter.</p>
+                    <form>
+                        <input type="email" placeholder="Email" style="width:100%;padding:10px;border-radius:6px;border:1px solid #ddd;margin-bottom:8px">
+                        <button type="button" style="width:100%;padding:10px;border-radius:6px;border:0;background:var(--green-dark);color:var(--white);font-weight:600;cursor:pointer">Đăng ký</button>
+                    </form>
+                </div>
+
+                <div class="card" style="margin-top:12px">
+                    <h4 style="margin-top:0;color:var(--green-dark)">Liên kết nhanh</h4>
+                    <ul style="padding-left:18px">
+                        <li><a href="#" style="color:var(--green-dark)">Tin nóng</a></li>
+                        <li><a href="#" style="color:var(--green-dark)">Phân tích chuyên sâu</a></li>
+                        <li><a href="#" style="color:var(--green-dark)">Dữ liệu & biểu đồ</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </section>
+
+        <!-- Latest news bilingual list -->
+        <section style="margin-top:18px">
+            <div class="card">
+                <h3 style="margin-top:0;color:var(--green-dark)">Tin mới nhất</h3>
+                <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+                    <div class="card lang-block lang-vn"><strong>Bài 1:</strong> Sự kiện khí hậu mới nhất ở châu Âu</div>
+                    <div class="card lang-block lang-en"><strong>Story 1:</strong> Latest climate event in Europe</div>
+                    <div class="card lang-block lang-vn"><strong>Bài 2:</strong> Các sáng kiến năng lượng tái tạo</div>
+                    <div class="card lang-block lang-en"><strong>Story 2:</strong> Renewable energy initiatives</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2025 Green Climate News — Independent climate reporting
+    </footer>
+</body>
+</html>
